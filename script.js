@@ -163,3 +163,20 @@ if (heroHeading) {
   revealText(heroHeading, 0, 22);
 }
 
+// Hero video play/pause toggle (Reseat-style case hero)
+document.querySelectorAll('.hero-video').forEach((wrapper) => {
+  const video = wrapper.querySelector('video');
+  const btn = wrapper.querySelector('.hero-video__toggle');
+  if (!video || !btn) return;
+
+  btn.addEventListener('click', () => {
+    if (video.paused) {
+      video.play();
+      btn.setAttribute('aria-label', 'Pause video');
+    } else {
+      video.pause();
+      btn.setAttribute('aria-label', 'Play video');
+    }
+  });
+});
+
