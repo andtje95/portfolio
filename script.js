@@ -163,6 +163,58 @@ if (heroHeading) {
   revealText(heroHeading, 0, 22);
 }
 
+// Homepage "Work" card carousel (desktop only — mobile stacks all cards, no nav)
+(() => {
+  const viewport = document.querySelector('.portfolio__viewport');
+  const track = document.querySelector('.portfolio__grid');
+  const prevBtn = document.querySelector('.portfolio__arrow--prev');
+  const nextBtn = document.querySelector('.portfolio__arrow--next');
+  if (!viewport || !track || !prevBtn || !nextBtn) return;
+
+  const cards = Array.from(track.children);
+  const visibleCount = 3;
+  const desktopQuery = window.matchMedia('(min-width: 721px)');
+  let index = 0;
+
+  const maxIndex = () => Math.max(cards.length - visibleCount, 0);
+
+  const updateButtons = () => {
+    prevBtn.disabled = index <= 0;
+    nextBtn.disabled = index >= maxIndex();
+  };
+
+  const render = () => {
+    if (!desktopQuery.matches || cards.length <= visibleCount) {
+      track.style.transform = '';
+      return;
+    }
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    track.style.transform = `translateX(-${index * (cardWidth + gap)}px)`;
+  };
+
+  const goTo = (newIndex) => {
+    index = Math.min(Math.max(newIndex, 0), maxIndex());
+    render();
+    updateButtons();
+  };
+
+  if (cards.length <= visibleCount) {
+    const nav = document.querySelector('.portfolio__nav');
+    if (nav) nav.style.display = 'none';
+  } else {
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+    updateButtons();
+
+    window.addEventListener('resize', () => {
+      index = Math.min(index, maxIndex());
+      render();
+      updateButtons();
+    });
+  }
+})();
+
 // Hero video play/pause toggle (Reseat-style case hero)
 document.querySelectorAll('.hero-video').forEach((wrapper) => {
   const video = wrapper.querySelector('video');
