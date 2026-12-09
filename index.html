@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=46" />
+<link rel="stylesheet" href="styles.css?v=47" />
 </head>
 <body>
 
@@ -50,6 +50,7 @@
 
 <section class="portfolio">
   <h2>Work</h2>
+  <div class="portfolio__viewport">
   <div class="portfolio__grid">
     <a class="portfolio__card" href="tele2.html" aria-label="Tele2 case study">
       <div class="portfolio__card-media">
@@ -88,6 +89,19 @@
       </div>
     </a>
   </div>
+  </div>
+  <div class="portfolio__nav">
+    <button class="portfolio__arrow portfolio__arrow--prev" type="button" aria-label="Previous cases" disabled>
+      <svg class="portfolio__arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+      </svg>
+    </button>
+    <button class="portfolio__arrow portfolio__arrow--next" type="button" aria-label="Next cases">
+      <svg class="portfolio__arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+      </svg>
+    </button>
+  </div>
 </section>
 
 <section class="contact" id="contact">
@@ -114,6 +128,6 @@
 </section>
 
 
-<script src="script.js?v=46"></script>
+<script src="script.js?v=47"></script>
 </body>
 </html>
