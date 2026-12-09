@@ -927,6 +927,58 @@ body.contact-page {
   background: var(--paper);
 }
 
+/* Hero video (Reseat, round 26) — same slot as a plain hero image, but
+   playable. Figma's mockup shows the hero media itself (a laptop/phone
+   mockup graphic baked into the asset) with a pause button overlaid
+   bottom-left, so no fake device chrome is built here — just the video
+   and a simple toggle button reusing the accordion toggle's circular
+   style. */
+.hero-video {
+  position: relative;
+}
+
+.hero-video__media {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-video__toggle {
+  position: absolute;
+  left: 32px;
+  bottom: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(245, 245, 245, 0.85);
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hero-video__toggle:hover {
+  opacity: 0.85;
+}
+
+.hero-video__toggle[aria-label="Play video"] .hero-video__icon--pause {
+  display: none;
+}
+
+.hero-video__toggle:not([aria-label="Play video"]) .hero-video__icon--play {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .hero-video__toggle {
+    left: 16px;
+    bottom: 16px;
+  }
+}
+
 .case-section {
   padding: 72px var(--pad);
   background: var(--white);
@@ -1190,6 +1242,22 @@ body.contact-page {
   margin: 0;
 }
 
+/* Spaced (uncaptioned) image pair (Reseat, round 26) — same 32px gap /
+   64px top-padding spacing as the "Images" component used above, but with
+   no figcaption and no forced aspect-ratio/crop: each image keeps its own
+   natural proportions, since e.g. Reseat's full-page screenshots are far
+   taller than the device-mockup images shown next to them. */
+.image-pair.image-pair--spaced {
+  gap: 32px;
+  margin: 64px 0 0;
+}
+
+@media (max-width: 720px) {
+  .image-pair.image-pair--spaced {
+    margin-top: 32px;
+  }
+}
+
 /* Captioned (or plain) image inside a .case-split__content block,
    e.g. the Research/Design process images on case-study pages */
 .case-split__content figure {
@@ -1200,7 +1268,8 @@ body.contact-page {
   margin-bottom: 0;
 }
 
-.case-split__content figure img {
+.case-split__content figure img,
+.case-split__content figure video {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
